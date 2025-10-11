@@ -11,7 +11,8 @@ create table users(id serial primary key,
 create table boards(id serial primary key,
         title varchar not null);
 
-create table columns(id serial primary key,
+create table columnss(id serial primary key,
+        board_id int REFERENCES boards(id) on delete Cascade,
         name varchar not null);
 
 create table tasks(id serial primary key,
