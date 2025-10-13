@@ -1,4 +1,4 @@
-import setup from "../setup/setup.js"
+import {setup} from "../setup/setup.js"
 import { Router } from "express"
 
 const SetupRouter = Router()
