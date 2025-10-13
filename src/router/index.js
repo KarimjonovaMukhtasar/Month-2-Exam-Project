@@ -6,12 +6,13 @@ import TaskRouter from "./tasks.router.js"
 import SetupRouter from "./setup.router.js"
 import ColumnRouter from "./columns.router.js"
 import TerminateRouter from "./terminate.router.js"
-import AuthRouter from "./auth.router.js"
+import LoginRouter from "./login.router.js"
+import RegisterRouter from "./register.router.js"
 
 const MainRouter =  Router()
 MainRouter.use(express.json())
-MainRouter.use("/login" , AuthRouter)
-MainRouter.use("/register", AuthRouter)
+MainRouter.use("/login" , LoginRouter)
+MainRouter.use("/register", RegisterRouter)
 MainRouter.use("/setup", SetupRouter)
 MainRouter.use("/terminate", TerminateRouter)
 MainRouter.use("/users", UserRouter)

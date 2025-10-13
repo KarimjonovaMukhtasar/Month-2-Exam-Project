@@ -1,7 +1,7 @@
 import express from "express"
 import morgan from "morgan"
 import dotenv from "dotenv"
-import {MainRouter} from "./src/router/index.js"
+import MainRouter from "./src/router/index.js"
 import { errorHandler } from "./src/middleware/errorHandler.js"
 
 dotenv.config()

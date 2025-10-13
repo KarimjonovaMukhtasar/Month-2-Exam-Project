@@ -22,3 +22,4 @@ create table tasks(id serial primary key,
         user_id int REFERENCES users(id) on delete cascade,
         board_id int REFERENCES boards(id) on delete cascade,
         colmun_id int REFERENCES columns(id) on delete cascade)
+
