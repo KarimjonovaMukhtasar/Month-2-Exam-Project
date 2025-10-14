@@ -1,14 +1,14 @@
-import {Router} from "express"
-import {getAll, getOne, createOne, updateOne, deleteOne, search} from "../controller/boards.controller.js"
-import { validate } from "../validations/validate.js"
-import {validateBoardName} from "../validations/boards.validator.js"
+import { Router } from "express";
+import { BoardController } from "../controller/boards.controller.js";
+import { validate } from "../validations/validate.js";
+import { validateBoardName } from "../validations/boards.validator.js";
 
-const BoardRouter = Router()
-BoardRouter.get("/search", search)
-BoardRouter.get("/", getAll)
-BoardRouter.get("/:id", getOne)
-BoardRouter.post("/", validate(validateBoardName), createOne)
-BoardRouter.put("/:id", validate(validateBoardName), updateOne)
-BoardRouter.delete("/:id", deleteOne)
+const BoardRouter = Router();
+BoardRouter.post("/", validate(validateBoardName), BoardController.createOne);
+BoardRouter.get("/search", BoardController.search);
+BoardRouter.get("/", BoardController.getAll);
+BoardRouter.get("/:id", BoardController.getOne);
+BoardRouter.put("/:id", validate(validateBoardName), BoardController.updateOne);
+BoardRouter.delete("/:id", BoardController.deleteOne);
 
-export default BoardRouter
+export default BoardRouter;

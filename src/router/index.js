@@ -11,14 +11,13 @@ import RegisterRouter from "./register.router.js"
 
 const MainRouter =  Router()
 MainRouter.use(express.json())
+MainRouter.use("/boards", BoardRouter)
 MainRouter.use("/login" , LoginRouter)
 MainRouter.use("/register", RegisterRouter)
 MainRouter.use("/setup", SetupRouter)
 MainRouter.use("/terminate", TerminateRouter)
 MainRouter.use("/users", UserRouter)
-MainRouter.use("/boards", BoardRouter)
-MainRouter.use("/boards/:board_id/tasks", TaskRouter)
+MainRouter.use("/tasks", TaskRouter)
 MainRouter.use("/columns", ColumnRouter)
 
 export default MainRouter
-
