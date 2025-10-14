@@ -8,7 +8,7 @@ const pool = new Pool({
     port: 5432
 })
 
-export async function terminate(){
+export async function terminate() {
     try {
         await pool.query(`DROP DATABASE trello;`)
         console.log(`DATABASE TRELLO DROPPED SUCCESSFULLY!`)
@@ -17,12 +17,12 @@ export async function terminate(){
         console.log(`ERROR WHILE DROPPTING DATABASE`, error.message)
     }
     const newDB = new Pool({
-    user: "postgres",
-    host: "localhost",
-    password: "root",
-    database: "trello",
-    port: 5432
-})
+        user: "postgres",
+        host: "localhost",
+        password: "root",
+        database: "trello",
+        port: 5432
+    })
     await newDB.query(`drop table users;`)
 
     await newDB.query(`drop table boards;`)
@@ -30,7 +30,7 @@ export async function terminate(){
     await newDB.query(`drop table columnss;`)
 
     await newDB.query(`drop table tasks;`)
-    
+
     console.log(`TABLES DELETED SUCCESSFULLY!`)
-    return {success:true, message:`TERMINATE COMPLETED!`}
+    return { success: true, message: `TERMINATE COMPLETED!` }
 }

@@ -9,10 +9,10 @@ import TerminateRouter from "./terminate.router.js"
 import LoginRouter from "./login.router.js"
 import RegisterRouter from "./register.router.js"
 
-const MainRouter =  Router()
+const MainRouter = Router()
 MainRouter.use(express.json())
 MainRouter.use("/boards", BoardRouter)
-MainRouter.use("/login" , LoginRouter)
+MainRouter.use("/login", LoginRouter)
 MainRouter.use("/register", RegisterRouter)
 MainRouter.use("/setup", SetupRouter)
 MainRouter.use("/terminate", TerminateRouter)

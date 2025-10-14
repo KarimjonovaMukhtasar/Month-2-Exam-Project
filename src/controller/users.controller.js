@@ -1,3 +1,3 @@
-import { MainController} from "./MainController.js"
+import { MainController } from "./MainController.js"
 const userController = MainController("users")
-export const {getAll, getOne, createOne, updateOne, deleteOne, search } = userController
+export const { getAll, getOne, createOne, updateOne, deleteOne, search } = userController
