@@ -1,7 +1,7 @@
-import {Router} from "express"
-import {getAll, getOne, createOne, updateOne, deleteOne, search} from "../controller/columns.controller.js"
+import { Router } from "express"
+import { getAll, getOne, createOne, updateOne, deleteOne, search } from "../controller/columns.controller.js"
 import { validate } from "../validations/validate.js"
-import {validateColumnName} from "../validations/columns.validator.js"
+import { validateColumnName } from "../validations/columns.validator.js"
 
 const ColumnRouter = Router()
 ColumnRouter.get("/search", search)

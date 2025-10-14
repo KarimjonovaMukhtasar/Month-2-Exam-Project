@@ -17,7 +17,7 @@ app.use((req, res, next) => {
 app.use("/", MainRouter)
 app.use(errorHandler)
 
-app.listen(PORT, ()=>{
-    console.log(`THE SERVER IS RUNNING SUCCESSFULLY ON PORT ${PORT}`)
+app.listen(PORT, () => {
+  console.log(`THE SERVER IS RUNNING SUCCESSFULLY ON PORT ${PORT}`)
 })
 

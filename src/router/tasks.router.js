@@ -1,7 +1,7 @@
-import {Router} from "express"
-import {getAll, getOne, createOne, updateOne, deleteOne, search} from "../controller/tasks.controller.js"
+import { Router } from "express"
+import { getAll, getOne, createOne, updateOne, deleteOne, search } from "../controller/tasks.controller.js"
 import { validate } from "../validations/validate.js"
-import {validateTaskInfo, validateTaskUpdate} from "../validations/tasks.validator.js"
+import { validateTaskInfo, validateTaskUpdate } from "../validations/tasks.validator.js"
 
 const TaskRouter = Router()
 TaskRouter.get("/search", search)
