@@ -6,9 +6,9 @@ import { validateTaskInfo, validateTaskUpdate } from "../validations/tasks.valid
 const TaskRouter = Router()
 TaskRouter.get("/search", search)
 TaskRouter.get("/", getAll)
-TaskRouter.get("/:task_id", getOne)
+TaskRouter.get("/:id", getOne)
 TaskRouter.post("/", validate(validateTaskInfo), createOne)
-TaskRouter.put("/:task_id", validate(validateTaskUpdate), updateOne)
+TaskRouter.put("/:id", validate(validateTaskUpdate), updateOne)
 TaskRouter.delete("/:id", deleteOne)
 
 export default TaskRouter
