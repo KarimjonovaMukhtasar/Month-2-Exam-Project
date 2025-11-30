@@ -14,7 +14,7 @@ export async function terminate() {
         console.log(`DATABASE TRELLO DROPPED SUCCESSFULLY!`)
 
     } catch (error) {
-        console.log(`ERROR WHILE DROPPTING DATABASE`, error.message)
+        console.log(`ERROR WHILE DROPPING DATABASE`, error.message)
     }
     const newDB = new Pool({
         user: "postgres",

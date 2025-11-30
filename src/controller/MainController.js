@@ -5,8 +5,6 @@ import { checkifexists } from "../helpers/checkifexists.js"
 export const MainController = (table) => ({
   async getAll(req, res, next) {
     try {
-      console.log("CONTROLLER HAS BEEN WORKING!")
-      // TABLE CHECKMENT AGAINST INJECTION!
       const allowedTableNames = ["boards", "users", "columns", "tasks"]
       if (!allowedTableNames.includes(table)) {
         return res.status(404).json({ success: false, message: `NOT FOUND SUCH A TABLE NAME!` })
@@ -14,8 +12,7 @@ export const MainController = (table) => ({
       const { page = 1, limit = 10 } = req.query
       const pageNum = parseInt(page)
       const limitNum = parseInt(limit)
-      const offset = (pageNum - 1) * limitNum
-      // PASSWORD HIDDEN WITHOUT SHOWING AGAIN 
+      const offset = (pageNum - 1) * limitNum 
       const all = await pool.query(`SELECT * from ${table} LIMIT $1 OFFSET $2 `, [limitNum, offset])
       const safeData = all.rows.map(data => {
         const { password, ...rest } = data
@@ -32,9 +29,7 @@ export const MainController = (table) => ({
   },
   async getOne(req, res, next) {
     try {
-      console.log("CONTROLLER HAS BEEN WORKING!")
       const { id } = req.params
-      // TABLE CHECKMENT AGAINST INJECTION!
       const allowedTableNames = ["boards", "users", "columns", "tasks"]
       if (!allowedTableNames.includes(table)) {
         return res.status(404).json({ success: false, message: `NOT FOUND SUCH A TABLE NAME!` })
@@ -45,7 +40,6 @@ export const MainController = (table) => ({
         error.status = 404
         return next(error)
       }
-      // PASSWORD HIDDEN WITHOUT SHOWING AGAIN 
       const safeData = IdCheck.rows.map(data => {
         const { password, ...rest } = data
         return rest;
@@ -58,12 +52,10 @@ export const MainController = (table) => ({
   },
   async createOne(req, res, next) {
     try {
-      // TABLE CHECKMENT AGAINST INJECTION!
       const allowedTableNames = ["boards", "users", "columns", "tasks"]
       if (!allowedTableNames.includes(table)) {
         return res.status(404).json({ success: false, message: `NOT FOUND SUCH A TABLE NAME!` })
       }
-      console.log("CONTROLLER IS WORKING!")
       const foreignCheck = req.foreignCheck;
       if (foreignCheck?.table){
         const { table: foreignTable, column, value } = foreignCheck;
@@ -71,8 +63,6 @@ export const MainController = (table) => ({
         if (!exists) return res.status(404).json({ message: `${foreignTable} not found` });
       }
       const data = req.validatedData
-      console.log(data)
-      // REFERENCE ID CHECKING:
       const foreignKeyMap = {
         user_id: "users",
         board_id: "boards",
@@ -87,7 +77,6 @@ export const MainController = (table) => ({
           }
         }
       }
-      // DUPLICATE QIYMATLI COLUMNLAR OLDINI OLISH UCHUN TEKSHIRISH:
       const uniqueColumns = Object.keys(data)
       for (let column of uniqueColumns) {
         const exists = await checkifexists(table, column, data[column])
@@ -95,7 +84,6 @@ export const MainController = (table) => ({
           return res.status(409).json({ success: false, message: `${column} with this value already existed!` })
         }
       }
-      // PASSWORD HASHLAB yashirib database ga yuborish
       if (data.password) {
         const hashedPassword = await bcrypt.hash(data.password, 10)
         data.password = hashedPassword
@@ -106,7 +94,6 @@ export const MainController = (table) => ({
       const query = `INSERT INTO ${table} (${keys.join(", ")}) VALUES (${keys.map((_, i) => `$${i + 1}`).join(",")})
                 RETURNING *`
       const { rows } = await pool.query(query, [...vals])
-      console.log("CONTROLLER IS WORKING!")
       const safeData = rows.map(data => {
         const { password, ...rest } = data
         return rest;
@@ -118,9 +105,7 @@ export const MainController = (table) => ({
     }
   },
   async updateOne(req, res, next) {
-    console.log("CONTROLLER HAS BEEN WORKING!")
     try {
-      // TABLE CHECKMENT AGAINST INJECTION!
       const allowedTableNames = ["boards", "users", "columns", "tasks"]
       if (!allowedTableNames.includes(table)) {
         return res.status(404).json({ success: false, message: `NOT FOUND SUCH A TABLE NAME!` })
@@ -137,7 +122,6 @@ export const MainController = (table) => ({
       const query = `UPDATE ${table} SET ${keys.map((k, i) => `${k}=$${i + 1}`).join(",")} WHERE id=$${keys.length + 1}
              RETURNING *`
       const { rows } = await pool.query(query, [...vals, req.params.id])
-      // PASSWORD HIDDEN WITHOUT SHOWING AGAIN 
       const safeData = rows.map(data => {
         const { password, ...rest } = data
         return rest;
@@ -150,8 +134,6 @@ export const MainController = (table) => ({
   },
   async deleteOne(req, res, next) {
     try {
-      console.log("CONTROLLER HAS BEEN WORKING!")
-      // TABLE CHECKMENT AGAINST INJECTION!
       const allowedTableNames = ["boards", "users", "columns", "tasks"]
       if (!allowedTableNames.includes(table)) {
         return res.status(404).json({ success: false, message: `NOT FOUND SUCH A TABLE NAME!` })
@@ -164,7 +146,6 @@ export const MainController = (table) => ({
         return next(error)
       }
       const { rows } = await pool.query(`Delete from  ${table} where id = $1 returning * `, [id])
-      // PASSWORD HIDDEN WITHOUT SHOWING AGAIN 
       const safeData = rows.map(data => {
         const { password, ...rest } = data
         return rest;
@@ -177,12 +158,10 @@ export const MainController = (table) => ({
   },
   async search(req, res, next) {
     try {
-      // TABLE CHECKMENT AGAINST INJECTION!
       const allowedTableNames = ["boards", "users", "columns", "tasks"]
       if (!allowedTableNames.includes(table)) {
         return res.status(404).json({ success: false, message: `NOT FOUND SUCH A TABLE NAME!` })
       }
-      console.log("CONTROLLER HAS BEEN WORKING!")
       const {page=1, limit=10, ...filters} = req.query
       const keys = Object.keys(filters)
       const values = Object.values(filters)
@@ -202,7 +181,6 @@ export const MainController = (table) => ({
         error.status = 404
         return next(error)
       }
-      // PASSWORD HIDDEN WITHOUT SHOWING AGAIN 
       const safeData = result.rows.map(data => {
         const {password, ...rest } = data
         return rest;
